@@ -58,8 +58,10 @@ st.write("지도에서 원하는 위치를 클릭하면, 해당 지역의 **7일
 st.subheader("📍 위치 선택하기 (지도 클릭)")
 
 # 한국 중심으로 초기 지도 설정
-m = folium.Map(location=[36.5, 127.5], zoom_start=7) # 한국 중앙 근처
-map_data = st_folium(m, height=450, width=800, feature_group_column="컬러") # width 조정
+m = folium.Map(location=[36.5, 127.5], zoom_start=7)  # 한국 중앙 근처
+
+# ✅ feature_group_column 제거
+map_data = st_folium(m, height=450, width=800)
 
 lat, lon = None, None
 if map_data and map_data.get("last_clicked"):
@@ -73,7 +75,8 @@ if map_data and map_data.get("last_clicked"):
         tooltip="선택된 위치",
         icon=folium.Icon(color="red", icon="info-sign")
     ).add_to(m)
-    # st_folium을 다시 호출하여 마커가 표시된 지도 업데이트
+
+    # ✅ 지도 다시 업데이트
     st_folium(m, height=450, width=800, key="updated_map")
 
 
